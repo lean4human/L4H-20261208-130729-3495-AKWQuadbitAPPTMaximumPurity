@@ -24,6 +24,30 @@
           "value": "这个最优纯度阈值给出固定维数下产生纠缠的判据。对 $\\mathbb{C}^4\\otimes\\mathbb{C}^4$ 上任何纯度超过 $2/27$ 的密度矩阵，都存在一个全局酉变换，使变换后的状态具有负偏转置。显式对角态取到该阈值。"
         }
       },
+      "review": {
+        "boundary_cases": "The first branch of Eq. (44) applies since n = 4 < 7 + 3√5. Zero or repeated eigenvalues are allowed. The maximizing witness has strictly positive eigenvalues and a repeated eigenvalue.",
+        "correspondence": {
+          "conclusion": "Universal purity upper bound 2/27, real purity supremum 2/27, and equality at the diagonal with entries 1/6 and fifteen copies of 1/18.",
+          "correspondence": "Eq. (43) gives (16 + 8)/(16 + 2)² = 2/27. Eq. (44) fixes the spectrum. A diagonal representative suffices by unitary invariance of APPT and purity. An upper bound with this witness gives both a maximum and the stated real supremum.",
+          "definitions": "A density is positive semidefinite with trace one. The second partial transpose exchanges the second coordinates of row and column. APPT imposes positivity after all global unitary conjugations. Purity is the real trace-square, equal to the sum of squares of the sixteen eigenvalues.",
+          "hypotheses": "Local dimensions four and four, and every PSD trace-one complex matrix satisfying the full APPT predicate.",
+          "reviewer": "site-review-Ed55RB9MuGD_4MKvZ0ORiFXrbu9yRPqndUE4zbJdtlg",
+          "scope": "The local dimensions (4,4) of Conjecture 6.7. The qutrit–qudit family, Eq. (31) sufficiency, and global maximizer classification are separate questions.",
+          "source_statement": "Ahiable–Kothakonda–Winter, arXiv:2608.03390v2, §6.1, p. 29, Conjecture 6.7 at m = n = 4, with Corollary 6.4 and Eqs. (43)–(44), pp. 26–27."
+        },
+        "dependencies": "The frozen Lean target imports Mathlib.Analysis.Matrix.Order and Mathlib.LinearAlgebra.UnitaryGroup. Paper §1 defines partial transpose and APPT. Corollary 6.4 and Eq. (44) identify the first-branch constant and spectrum. The fixed upstream proof uses necessary PSD constraints from a 3 × 3 Bell corner, two purity certificates, and the separable rank-one ray for the attaining state.",
+        "domains": "Complex matrices on Fin 4 × Fin 4, unitaries on that whole 16-dimensional space, and real purity values.",
+        "evidence": {
+          "audit_sha256": "84c5171a02138c2fb3cf79a0762c3925962bbaee9530364b8c82743180b1c682",
+          "owner_pull_request": 1,
+          "proposal_sha256": "5a30be00fa9f7ca75074b93ecc08ff0859398b510b6ed13078a328914bb1335c"
+        },
+        "nonvacuity": "I/16 is invariant under every global unitary and its partial transpose. The Eq. (44) diagonal state lies in the inscribed spectral polytope, hence is APPT. Its eigenvalues sum to 1 and their squares sum to (1/6)² + 15(1/18)² = 2/27.",
+        "preparer": "site-publication-d65f60228d614cf074d2fd3d6283bdfb1e7e132f",
+        "reviewer": "site-review-Ed55RB9MuGD_4MKvZ0ORiFXrbu9yRPqndUE4zbJdtlg",
+        "source_sha256": "1ccf46328ff62b58c4f6286697a2be3655e316b141790e1499e7e8ceedea7313",
+        "target_digest": "1fab26d734ce4cc72bb14e10c4e4d0956f202fca016dc8b1d8eefebda595a77a"
+      },
       "source": {
         "authors": [
           "Jennifer Ahiable",
@@ -36,7 +60,7 @@
         "revision": "d65f60228d614cf074d2fd3d6283bdfb1e7e132f",
         "sha256": "1ccf46328ff62b58c4f6286697a2be3655e316b141790e1499e7e8ceedea7313"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "1fab26d734ce4cc72bb14e10c4e4d0956f202fca016dc8b1d8eefebda595a77a"
     }
   }
