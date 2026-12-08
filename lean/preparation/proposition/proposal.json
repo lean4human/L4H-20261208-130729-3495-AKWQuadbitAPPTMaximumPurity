@@ -1,0 +1,107 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $\\rho$ be a complex matrix on $\\mathbb{C}^{4}\\otimes\\mathbb{C}^{4}$ with $\\rho\\succeq 0$ and $\\operatorname{Tr}\\rho=1$.",
+      "id": "complex-density",
+      "lean_fragment": "(rho.PosSemidef ∧ rho.trace = 1) → quadbitAPPT rho →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The partial transpose $\\Gamma$ acts on the second factor.",
+      "id": "second-partial-transpose",
+      "lean_fragment": "fun i j => rho (i.1, j.2) (j.1, i.2)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Absolute positivity under partial transpose (APPT) means $(U\\rho U^\\dagger)^\\Gamma\\succeq 0$ for every global unitary $U$ on the tensor product.",
+      "id": "all-global-unitaries",
+      "lean_fragment": "∀ U : Matrix.unitaryGroup (Fin 4 × Fin 4) ℂ,\n    (quadbitPartialTranspose (U.val * rho * U.valᴴ)).PosSemidef",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The purity is $\\operatorname{Tr}(\\rho^2)=\\sum_{i=1}^{16}\\lambda_i^2$, where the $\\lambda_i$ are the eigenvalues of $\\rho$. Does every APPT state in these local dimensions satisfy\n$$\n\\operatorname{Tr}(\\rho^2)\\leq \\frac{2}{27},\n$$",
+      "id": "purity-and-upper-bound",
+      "lean_fragment": "(rho * rho).trace.re ≤ (2 / 27 : ℝ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Equivalently, the maximum over the entire APPT set would equal the maximum over the inscribed polytope $\\mathcal{P}_{4,4}$.",
+      "id": "supremum",
+      "lean_fragment": "(sSup {p : ℝ | ∃ rho : Matrix (Fin 4 × Fin 4) (Fin 4 × Fin 4) ℂ,\n    (rho.PosSemidef ∧ rho.trace = 1) ∧ quadbitAPPT rho ∧\n      (rho * rho).trace.re = p} = (2 / 27 : ℝ))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "with equality attained by the diagonal state from Eq. (44), whose spectrum is one copy of $1/6$ followed by fifteen copies of $1/18$?",
+      "id": "specified-attainment",
+      "lean_fragment": "∃ rho : Matrix (Fin 4 × Fin 4) (Fin 4 × Fin 4) ℂ,\n    rho = diagonal (fun ij : Fin 4 × Fin 4 =>\n      if ij = (0, 0) then (1 / 6 : ℂ) else (1 / 18 : ℂ)) ∧\n    (rho.PosSemidef ∧ rho.trace = 1) ∧ quadbitAPPT rho ∧\n    (rho * rho).trace.re = (2 / 27 : ℝ)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-d65f60228d614cf074d2fd3d6283bdfb1e7e132f",
+  "reading": {
+    "en": {
+      "contribution": "It fixes the sharp APPT purity bound 2/27 and realizes it by the diagonal state with one eigenvalue 1/6 and fifteen eigenvalues 1/18.",
+      "credit": "Jennifer Ahiable, Naga Bhavya Teja Kothakonda and Andreas Winter proposed Conjecture 6.7 in the 4 August 2026 v1. In the pinned 18 September 2026 v2, Corollary 6.4 and Eq. (44) give the polytope maximum and the prescribed spectrum. Proposition 6.6 transfers the lower bound to APPT. TrureTuring's QuadbitMaximumPurity.result, pinned at 6a8f937d37846efcc7c664305f7b5038f5239c57, proves this 4 × 4 sector. Anh T. Tran's later Theorem B in arXiv:2611.01492v1 supplies counterexamples in local dimensions m ≥ 10 and n ∈ {4m − 2, 4m}.",
+      "motivation": "The inscribed APPT polytope supplies an attainable purity lower bound. This case of Conjecture 6.7 asks whether every APPT density on two four-dimensional factors obeys the corresponding upper bound.",
+      "statement": "Let $\\rho$ be a complex matrix on $\\mathbb{C}^{4}\\otimes\\mathbb{C}^{4}$ with $\\rho\\succeq 0$ and $\\operatorname{Tr}\\rho=1$. The partial transpose $\\Gamma$ acts on the second factor. Absolute positivity under partial transpose (APPT) means $(U\\rho U^\\dagger)^\\Gamma\\succeq 0$ for every global unitary $U$ on the tensor product.\n\nThe purity is $\\operatorname{Tr}(\\rho^2)=\\sum_{i=1}^{16}\\lambda_i^2$, where the $\\lambda_i$ are the eigenvalues of $\\rho$. Does every APPT state in these local dimensions satisfy\n$$\n\\operatorname{Tr}(\\rho^2)\\leq \\frac{2}{27},\n$$\nwith equality attained by the diagonal state from Eq. (44), whose spectrum is one copy of $1/6$ followed by fifteen copies of $1/18$? Equivalently, the maximum over the entire APPT set would equal the maximum over the inscribed polytope $\\mathcal{P}_{4,4}$.",
+      "title": "Ahiable–Kothakonda–Winter Conjecture 6.7 on maximum absolutely PPT purity in local dimensions 4 × 4"
+    },
+    "zh": {
+      "contribution": "确定该维数的最优纯度上界 2/27，并由含一个 1/6 与十五个 1/18 的对角态取到。",
+      "credit": "Jennifer Ahiable、Naga Bhavya Teja Kothakonda 与 Andreas Winter 在 2026 年 8 月 4 日首版预印本提出猜想 6.7。固定 v2 的推论 6.4、式 (44) 与命题 6.6 给出下界及取等谱。TrureTuring 固定提交 6a8f937d37846efcc7c664305f7b5038f5239c57 的 QuadbitMaximumPurity.result 证明 4 × 4 子问。Anh T. Tran 后续论文的定理 B 给出更高维数的反例。",
+      "motivation": "内接绝对正偏转置多面体给出可取到的纯度下界。猜想 6.7 在两个四维局部因子上的子问，要求验证这是否也是全体绝对正偏转置态的上界。",
+      "statement": "设 $\\rho$ 是作用在 $\\mathbb{C}^{4}\\otimes\\mathbb{C}^{4}$ 上的复矩阵，满足 $\\rho\\succeq 0$ 和 $\\operatorname{Tr}\\rho=1$。$\\Gamma$ 表示对第二个张量因子取偏转置。若对张量积空间上的每个全局酉矩阵 $U$ 都有 $(U\\rho U^\\dagger)^\\Gamma\\succeq 0$，则称 $\\rho$ 为绝对正偏转置态（APPT）。\n\n令 $\\lambda_i$ 为 $\\rho$ 的特征值，其纯度为 $\\operatorname{Tr}(\\rho^2)=\\sum_{i=1}^{16}\\lambda_i^2$。在这组局部维数下，任意 APPT 态是否都满足\n$$\n\\operatorname{Tr}(\\rho^2)\\leq \\frac{2}{27},\n$$\n并由式 (44) 给出的对角态取等？该态的谱包含一个 $1/6$ 和十五个 $1/18$。等价地，整个 APPT 集合的纯度最大值是否等于内接多面体 $\\mathcal{P}_{4,4}$ 上的最大值？",
+      "title": "Ahiable–Kothakonda–Winter 猜想 6.7 的 4 × 4 局部维数情形：绝对正偏转置态的最大纯度"
+    }
+  },
+  "repository": "lean4human/L4H-20261208-130729-3495-AKWQuadbitAPPTMaximumPurity",
+  "review_scope": {
+    "boundary_cases": "The first branch of Eq. (44) applies since n = 4 < 7 + 3√5. Zero or repeated eigenvalues are allowed. The maximizing witness has strictly positive eigenvalues and a repeated eigenvalue.",
+    "correspondence": {
+      "conclusion": "Universal purity upper bound 2/27, real purity supremum 2/27, and equality at the diagonal with entries 1/6 and fifteen copies of 1/18.",
+      "correspondence": "Eq. (43) gives (16 + 8)/(16 + 2)² = 2/27. Eq. (44) fixes the spectrum. A diagonal representative suffices by unitary invariance of APPT and purity. An upper bound with this witness gives both a maximum and the stated real supremum.",
+      "definitions": "A density is positive semidefinite with trace one. The second partial transpose exchanges the second coordinates of row and column. APPT imposes positivity after all global unitary conjugations. Purity is the real trace-square, equal to the sum of squares of the sixteen eigenvalues.",
+      "hypotheses": "Local dimensions four and four, and every PSD trace-one complex matrix satisfying the full APPT predicate.",
+      "reviewer": "site-review-Ed55RB9MuGD_4MKvZ0ORiFXrbu9yRPqndUE4zbJdtlg",
+      "scope": "The local dimensions (4,4) of Conjecture 6.7. The qutrit–qudit family, Eq. (31) sufficiency, and global maximizer classification are separate questions.",
+      "source_statement": "Ahiable–Kothakonda–Winter, arXiv:2608.03390v2, §6.1, p. 29, Conjecture 6.7 at m = n = 4, with Corollary 6.4 and Eqs. (43)–(44), pp. 26–27."
+    },
+    "dependencies": "The frozen Lean target imports Mathlib.Analysis.Matrix.Order and Mathlib.LinearAlgebra.UnitaryGroup. Paper §1 defines partial transpose and APPT. Corollary 6.4 and Eq. (44) identify the first-branch constant and spectrum. The fixed upstream proof uses necessary PSD constraints from a 3 × 3 Bell corner, two purity certificates, and the separable rank-one ray for the attaining state.",
+    "domains": "Complex matrices on Fin 4 × Fin 4, unitaries on that whole 16-dimensional space, and real purity values.",
+    "nonvacuity": "I/16 is invariant under every global unitary and its partial transpose. The Eq. (44) diagonal state lies in the inscribed spectral polytope, hence is APPT. Its eigenvalues sum to 1 and their squares sum to (1/6)² + 15(1/18)² = 2/27.",
+    "preparer": "site-publication-d65f60228d614cf074d2fd3d6283bdfb1e7e132f",
+    "reviewer": "site-review-Ed55RB9MuGD_4MKvZ0ORiFXrbu9yRPqndUE4zbJdtlg",
+    "source_sha256": "1ccf46328ff62b58c4f6286697a2be3655e316b141790e1499e7e8ceedea7313",
+    "target_digest": "1fab26d734ce4cc72bb14e10c4e4d0956f202fca016dc8b1d8eefebda595a77a"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Jennifer Ahiable",
+      "Naga Bhavya Teja Kothakonda",
+      "Andreas Winter"
+    ],
+    "locator": "Section 6.1, Conjecture 6.7, p. 29, specialized to m = n = 4.",
+    "path": "README.md",
+    "prior_credit": "Ahiable, Kothakonda and Winter compute the inscribed-polytope maximum in Corollary 6.4 and give its attaining spectrum in Eq. (44). This yields a lower bound of 2/27 for the full APPT set in local dimensions four and four. TrureTuring at 6a8f937d37846efcc7c664305f7b5038f5239c57, declaration D5.S3.Quantum.Entanglement.AbsolutePPT.QuadbitMaximumPurity.result, proves the matching upper bound for every APPT density and realizes the prescribed spectrum. Tran's Theorem B treats counterexamples to the general conjecture in higher dimensions.",
+    "revision": "d65f60228d614cf074d2fd3d6283bdfb1e7e132f",
+    "sha256": "1ccf46328ff62b58c4f6286697a2be3655e316b141790e1499e7e8ceedea7313"
+  },
+  "source_digest": "1ccf46328ff62b58c4f6286697a2be3655e316b141790e1499e7e8ceedea7313",
+  "sources": {
+    "README.md": {
+      "sha256": "1ccf46328ff62b58c4f6286697a2be3655e316b141790e1499e7e8ceedea7313"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Analysis.Matrix.Order\nimport Mathlib.LinearAlgebra.UnitaryGroup\n\nopen Matrix\nopen scoped ComplexOrder\n\n/-- Transpose the second local factor in the computational product basis. -/\ndef quadbitPartialTranspose\n    (rho : Matrix (Fin 4 × Fin 4) (Fin 4 × Fin 4) ℂ) :\n    Matrix (Fin 4 × Fin 4) (Fin 4 × Fin 4) ℂ :=\n  fun i j => rho (i.1, j.2) (j.1, i.2)\n\n/-- Positivity under partial transpose after every global unitary on the tensor product. -/\ndef quadbitAPPT (rho : Matrix (Fin 4 × Fin 4) (Fin 4 × Fin 4) ℂ) : Prop :=\n  ∀ U : Matrix.unitaryGroup (Fin 4 × Fin 4) ℂ,\n    (quadbitPartialTranspose (U.val * rho * U.valᴴ)).PosSemidef\n\n/-- Conjecture 6.7 of arXiv:2608.03390v2 for local dimensions four and four. -/\ndef wishpool_target_prop : Prop :=\n  (∀ rho : Matrix (Fin 4 × Fin 4) (Fin 4 × Fin 4) ℂ,\n    (rho.PosSemidef ∧ rho.trace = 1) → quadbitAPPT rho →\n      (rho * rho).trace.re ≤ (2 / 27 : ℝ)) ∧\n  (sSup {p : ℝ | ∃ rho : Matrix (Fin 4 × Fin 4) (Fin 4 × Fin 4) ℂ,\n    (rho.PosSemidef ∧ rho.trace = 1) ∧ quadbitAPPT rho ∧\n      (rho * rho).trace.re = p} = (2 / 27 : ℝ)) ∧\n  ∃ rho : Matrix (Fin 4 × Fin 4) (Fin 4 × Fin 4) ℂ,\n    rho = diagonal (fun ij : Fin 4 × Fin 4 =>\n      if ij = (0, 0) then (1 / 6 : ℂ) else (1 / 18 : ℂ)) ∧\n    (rho.PosSemidef ∧ rho.trace = 1) ∧ quadbitAPPT rho ∧\n    (rho * rho).trace.re = (2 / 27 : ℝ)\n",
+    "state": "preparing",
+    "target_digest": "1fab26d734ce4cc72bb14e10c4e4d0956f202fca016dc8b1d8eefebda595a77a"
+  },
+  "target_id": "proposition"
+}

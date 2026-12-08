@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The first branch of Eq. (44) applies since n = 4 < 7 + 3√5. Zero or repeated eigenvalues are allowed. The maximizing witness has strictly positive eigenvalues and a repeated eigenvalue.",
+      "clause": "complex-density",
+      "conclusion": "The bound applies to each density in the APPT class.",
+      "definitions": "Fin 4 × Fin 4 identifies the four basis vectors for each of the two tensor factors.",
+      "dependencies": "The frozen Lean target imports Mathlib.Analysis.Matrix.Order and Mathlib.LinearAlgebra.UnitaryGroup. Paper §1 defines partial transpose and APPT. Corollary 6.4 and Eq. (44) identify the first-branch constant and spectrum. The fixed upstream proof uses necessary PSD constraints from a 3 × 3 Bell corner, two purity certificates, and the separable rank-one ray for the attaining state.",
+      "hypotheses": "PSD and trace one define the paper's density domain.",
+      "nonvacuity": "I/16 is invariant under every global unitary and its partial transpose. The Eq. (44) diagonal state lies in the inscribed spectral polytope, hence is APPT. Its eigenvalues sum to 1 and their squares sum to (1/6)² + 15(1/18)² = 2/27.",
+      "quantifiers": "Every complex matrix indexed by the 16 product basis vectors.",
+      "scope_and_credit": "Jennifer Ahiable, Naga Bhavya Teja Kothakonda and Andreas Winter proposed Conjecture 6.7 in the 4 August 2026 v1. In the pinned 18 September 2026 v2, Corollary 6.4 and Eq. (44) give the polytope maximum and the prescribed spectrum. Proposition 6.6 transfers the lower bound to APPT. TrureTuring's QuadbitMaximumPurity.result, pinned at 6a8f937d37846efcc7c664305f7b5038f5239c57, proves this 4 × 4 sector. Anh T. Tran's later Theorem B in arXiv:2611.01492v1 supplies counterexamples in local dimensions m ≥ 10 and n ∈ {4m − 2, 4m}.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first branch of Eq. (44) applies since n = 4 < 7 + 3√5. Zero or repeated eigenvalues are allowed. The maximizing witness has strictly positive eigenvalues and a repeated eigenvalue.",
+      "clause": "second-partial-transpose",
+      "conclusion": "The Lean operation gives the paper's second-factor partial transpose.",
+      "definitions": "On a simple tensor X ⊗ Y this entry rule gives X ⊗ Yᵀ, and linearity gives the general operation.",
+      "dependencies": "The frozen Lean target imports Mathlib.Analysis.Matrix.Order and Mathlib.LinearAlgebra.UnitaryGroup. Paper §1 defines partial transpose and APPT. Corollary 6.4 and Eq. (44) identify the first-branch constant and spectrum. The fixed upstream proof uses necessary PSD constraints from a 3 × 3 Bell corner, two purity certificates, and the separable rank-one ray for the attaining state.",
+      "hypotheses": "Product computational basis with the second factor specified.",
+      "nonvacuity": "I/16 is invariant under every global unitary and its partial transpose. The Eq. (44) diagonal state lies in the inscribed spectral polytope, hence is APPT. Its eigenvalues sum to 1 and their squares sum to (1/6)² + 15(1/18)² = 2/27.",
+      "quantifiers": "Every pair of product row and column coordinates.",
+      "scope_and_credit": "Jennifer Ahiable, Naga Bhavya Teja Kothakonda and Andreas Winter proposed Conjecture 6.7 in the 4 August 2026 v1. In the pinned 18 September 2026 v2, Corollary 6.4 and Eq. (44) give the polytope maximum and the prescribed spectrum. Proposition 6.6 transfers the lower bound to APPT. TrureTuring's QuadbitMaximumPurity.result, pinned at 6a8f937d37846efcc7c664305f7b5038f5239c57, proves this 4 × 4 sector. Anh T. Tran's later Theorem B in arXiv:2611.01492v1 supplies counterexamples in local dimensions m ≥ 10 and n ∈ {4m − 2, 4m}.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first branch of Eq. (44) applies since n = 4 < 7 + 3√5. Zero or repeated eigenvalues are allowed. The maximizing witness has strictly positive eigenvalues and a repeated eigenvalue.",
+      "clause": "all-global-unitaries",
+      "conclusion": "Positivity of the second partial transpose for every U is literal APPT.",
+      "definitions": "U.val * rho * U.valᴴ is unitary conjugation by the full product-space unitary.",
+      "dependencies": "The frozen Lean target imports Mathlib.Analysis.Matrix.Order and Mathlib.LinearAlgebra.UnitaryGroup. Paper §1 defines partial transpose and APPT. Corollary 6.4 and Eq. (44) identify the first-branch constant and spectrum. The fixed upstream proof uses necessary PSD constraints from a 3 × 3 Bell corner, two purity certificates, and the separable rank-one ray for the attaining state.",
+      "hypotheses": "This conditional positivity applies after each such conjugation.",
+      "nonvacuity": "I/16 is invariant under every global unitary and its partial transpose. The Eq. (44) diagonal state lies in the inscribed spectral polytope, hence is APPT. Its eigenvalues sum to 1 and their squares sum to (1/6)² + 15(1/18)² = 2/27.",
+      "quantifiers": "Every element of the full unitary group U(16) on the sixteen-dimensional tensor product.",
+      "scope_and_credit": "Jennifer Ahiable, Naga Bhavya Teja Kothakonda and Andreas Winter proposed Conjecture 6.7 in the 4 August 2026 v1. In the pinned 18 September 2026 v2, Corollary 6.4 and Eq. (44) give the polytope maximum and the prescribed spectrum. Proposition 6.6 transfers the lower bound to APPT. TrureTuring's QuadbitMaximumPurity.result, pinned at 6a8f937d37846efcc7c664305f7b5038f5239c57, proves this 4 × 4 sector. Anh T. Tran's later Theorem B in arXiv:2611.01492v1 supplies counterexamples in local dimensions m ≥ 10 and n ∈ {4m − 2, 4m}.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first branch of Eq. (44) applies since n = 4 < 7 + 3√5. Zero or repeated eigenvalues are allowed. The maximizing witness has strictly positive eigenvalues and a repeated eigenvalue.",
+      "clause": "purity-and-upper-bound",
+      "conclusion": "The trace-square purity of each density satisfying the APPT hypothesis is at most 2/27.",
+      "definitions": "The spectral theorem gives trace(ρ²) = Σ λᵢ² and the trace is real on PSD ρ.",
+      "dependencies": "The frozen Lean target imports Mathlib.Analysis.Matrix.Order and Mathlib.LinearAlgebra.UnitaryGroup. Paper §1 defines partial transpose and APPT. Corollary 6.4 and Eq. (44) identify the first-branch constant and spectrum. The fixed upstream proof uses necessary PSD constraints from a 3 × 3 Bell corner, two purity certificates, and the separable rank-one ray for the attaining state.",
+      "hypotheses": "The two local dimensions select the first branch of Eq. (43).",
+      "nonvacuity": "I/16 is invariant under every global unitary and its partial transpose. The Eq. (44) diagonal state lies in the inscribed spectral polytope, hence is APPT. Its eigenvalues sum to 1 and their squares sum to (1/6)² + 15(1/18)² = 2/27.",
+      "quantifiers": "For every density satisfying APPT, all sixteen eigenvalues are counted with multiplicity.",
+      "scope_and_credit": "Jennifer Ahiable, Naga Bhavya Teja Kothakonda and Andreas Winter proposed Conjecture 6.7 in the 4 August 2026 v1. In the pinned 18 September 2026 v2, Corollary 6.4 and Eq. (44) give the polytope maximum and the prescribed spectrum. Proposition 6.6 transfers the lower bound to APPT. TrureTuring's QuadbitMaximumPurity.result, pinned at 6a8f937d37846efcc7c664305f7b5038f5239c57, proves this 4 × 4 sector. Anh T. Tran's later Theorem B in arXiv:2611.01492v1 supplies counterexamples in local dimensions m ≥ 10 and n ∈ {4m − 2, 4m}.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first branch of Eq. (44) applies since n = 4 < 7 + 3√5. Zero or repeated eigenvalues are allowed. The maximizing witness has strictly positive eigenvalues and a repeated eigenvalue.",
+      "clause": "supremum",
+      "conclusion": "Its real supremum equals the polytope maximum given in Corollary 6.4.",
+      "definitions": "sSup is the supremum of precisely the real purities of these densities.",
+      "dependencies": "The frozen Lean target imports Mathlib.Analysis.Matrix.Order and Mathlib.LinearAlgebra.UnitaryGroup. Paper §1 defines partial transpose and APPT. Corollary 6.4 and Eq. (44) identify the first-branch constant and spectrum. The fixed upstream proof uses necessary PSD constraints from a 3 × 3 Bell corner, two purity certificates, and the separable rank-one ray for the attaining state.",
+      "hypotheses": "The universal upper bound and the attaining state make the set nonempty, bounded above, and maximal at 2/27.",
+      "nonvacuity": "I/16 is invariant under every global unitary and its partial transpose. The Eq. (44) diagonal state lies in the inscribed spectral polytope, hence is APPT. Its eigenvalues sum to 1 and their squares sum to (1/6)² + 15(1/18)² = 2/27.",
+      "quantifiers": "All real purities of the admissible APPT densities.",
+      "scope_and_credit": "Jennifer Ahiable, Naga Bhavya Teja Kothakonda and Andreas Winter proposed Conjecture 6.7 in the 4 August 2026 v1. In the pinned 18 September 2026 v2, Corollary 6.4 and Eq. (44) give the polytope maximum and the prescribed spectrum. Proposition 6.6 transfers the lower bound to APPT. TrureTuring's QuadbitMaximumPurity.result, pinned at 6a8f937d37846efcc7c664305f7b5038f5239c57, proves this 4 × 4 sector. Anh T. Tran's later Theorem B in arXiv:2611.01492v1 supplies counterexamples in local dimensions m ≥ 10 and n ∈ {4m − 2, 4m}.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first branch of Eq. (44) applies since n = 4 < 7 + 3√5. Zero or repeated eigenvalues are allowed. The maximizing witness has strictly positive eigenvalues and a repeated eigenvalue.",
+      "clause": "specified-attainment",
+      "conclusion": "The explicit admissible diagonal attains purity 2/27.",
+      "definitions": "The (0,0) product basis vector is the single 1/6 diagonal entry. The other fifteen diagonal entries are 1/18.",
+      "dependencies": "The frozen Lean target imports Mathlib.Analysis.Matrix.Order and Mathlib.LinearAlgebra.UnitaryGroup. Paper §1 defines partial transpose and APPT. Corollary 6.4 and Eq. (44) identify the first-branch constant and spectrum. The fixed upstream proof uses necessary PSD constraints from a 3 × 3 Bell corner, two purity certificates, and the separable rank-one ray for the attaining state.",
+      "hypotheses": "The candidate diagonal has trace one and is APPT by Eq. (44) and the polytope inclusion.",
+      "nonvacuity": "I/16 is invariant under every global unitary and its partial transpose. The Eq. (44) diagonal state lies in the inscribed spectral polytope, hence is APPT. Its eigenvalues sum to 1 and their squares sum to (1/6)² + 15(1/18)² = 2/27.",
+      "quantifiers": "There exists a 16 × 16 complex density with the displayed spectrum.",
+      "scope_and_credit": "Jennifer Ahiable, Naga Bhavya Teja Kothakonda and Andreas Winter proposed Conjecture 6.7 in the 4 August 2026 v1. In the pinned 18 September 2026 v2, Corollary 6.4 and Eq. (44) give the polytope maximum and the prescribed spectrum. Proposition 6.6 transfers the lower bound to APPT. TrureTuring's QuadbitMaximumPurity.result, pinned at 6a8f937d37846efcc7c664305f7b5038f5239c57, proves this 4 × 4 sector. Anh T. Tran's later Theorem B in arXiv:2611.01492v1 supplies counterexamples in local dimensions m ≥ 10 and n ∈ {4m − 2, 4m}.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "5a30be00fa9f7ca75074b93ecc08ff0859398b510b6ed13078a328914bb1335c",
+  "repository": "lean4human/L4H-20261208-130729-3495-AKWQuadbitAPPTMaximumPurity",
+  "reviewer_operation": "site-review-Ed55RB9MuGD_4MKvZ0ORiFXrbu9yRPqndUE4zbJdtlg",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen English manuscript, Chinese publication text, and exact Lean input represent the paper's full m = n = 4 question. For Hermitian density matrices, unitary diagonalization identifies APPT spectra with all unitary orbits that satisfy the APPT predicate. Purity is invariant on each orbit. Corollary 6.4 fixes the polytope maximum at 2/27 and Eq. (44) fixes the attaining spectrum. The target's bound and explicit witness are equivalent to the conjectured equality with that attainment. Its real supremum equation follows from those same two clauses. The paper asks for attainment at the prescribed spectrum.",
+  "source_digest": "1ccf46328ff62b58c4f6286697a2be3655e316b141790e1499e7e8ceedea7313",
+  "target_id": "proposition"
+}
